@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101116"><meta name="description" content="استوديو تسجيل راب ومكساج يعمل داخل المتصفح">
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+  <title>Abu El-Dahab Studio</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">AD</div><div><strong>ABU EL-DAHAB</strong><small>RECORDING STUDIO</small></div></div>
+  <div class="project-name">مشروع جديد <span class="live-dot"></span></div>
+  <button id="installBtn" class="ghost hidden">تثبيت التطبيق</button>
+</header>
+<main class="app-shell">
+  <section class="transport panel">
+    <div class="transport-buttons">
+      <button id="playBtn" class="primary round" title="تشغيل">▶</button>
+      <button id="pauseBtn" class="round" title="إيقاف مؤقت">Ⅱ</button>
+      <button id="stopBtn" class="round" title="إيقاف">■</button>
+      <button id="recordBtn" class="record round" title="تسجيل">●</button>
+    </div>
+    <div class="time-wrap"><span class="eyebrow">PLAYHEAD</span><strong id="timeDisplay">00:00.0</strong></div>
+    <div class="transport-status"><span id="statusText">جاهز للتسجيل</span><div class="master-meter"><i id="masterMeter"></i></div></div>
+  </section>
+
+  <section class="workspace">
+    <div class="tracks-column">
+      <div class="section-heading"><div><span class="eyebrow">SESSION</span><h1>مسارات الاستوديو</h1></div><span class="pill">44.1 kHz · Stereo</span></div>
+      <article class="track panel" id="beatTrack">
+        <div class="track-head">
+          <div class="track-icon beat-icon">♫</div><div class="track-title"><strong>01 / BEAT</strong><small id="beatName">لم يتم تحميل بيت بعد</small></div>
+          <label class="upload-btn">＋ تحميل البيت<input id="beatFile" type="file" accept="audio/mpeg,audio/wav,audio/*"></label>
+        </div>
+        <div class="wave-area"><canvas id="beatWave" height="76"></canvas><span class="wave-placeholder" id="beatPlaceholder">حمّل ملف MP3 أو WAV لبدء الجلسة</span></div>
+        <div class="track-controls"><label>مستوى البيت <b id="beatVolValue">80%</b><input id="beatVol" type="range" min="0" max="1" step=".01" value=".8"></label><div class="track-time" id="beatDuration">00:00</div></div>
+      </article>
+
+      <article class="track panel" id="vocalTrack">
+        <div class="track-head">
+          <div class="track-icon vocal-icon">🎙</div><div class="track-title"><strong>02 / VOCAL</strong><small id="vocalName">لا يوجد تسجيل بعد</small></div>
+          <div class="track-actions"><button id="soloBtn" class="toggle">SOLO</button><button id="muteBtn" class="toggle">MUTE</button></div>
+        </div>
+        <div class="wave-area vocal-wave"><canvas id="vocalWave" height="76"></canvas><span class="wave-placeholder" id="vocalPlaceholder">موجة التسجيل ستظهر هنا</span></div>
+        <div class="track-controls"><label>مستوى الفوكال <b id="vocalVolValue">100%</b><input id="vocalVol" type="range" min="0" max="1" step=".01" value="1"></label><div class="track-time" id="vocalDuration">00:00</div></div>
+      </article>
+
+      <section class="panel record-panel">
+        <div><span class="eyebrow">MIC INPUT</span><h2>إعداد التسجيل</h2><p class="muted">استخدم سماعات لتقليل تسرب البيت إلى الميكروفون.</p></div>
+        <div class="record-settings"><div class="mic-state"><span class="mic-indicator" id="micIndicator"></span><span id="micStatus">الميكروفون غير متصل</span></div><label class="latency-label">معايرة التزامن <b id="latencyValue">0 ms</b><input id="latency" type="range" min="-200" max="200" step="1" value="0"></label><button id="micTestBtn" class="secondary">تفعيل الميكروفون</button></div>
+      </section>
+      <section class="panel export-panel">
+        <div><span class="eyebrow">BOUNCE / EXPORT</span><h2>تصدير الصوت</h2><p class="muted">WAV غير مضغوط · 44.1 kHz · 16-bit</p></div>
+        <div class="export-actions"><button id="exportVocalBtn" class="secondary" disabled>تحميل الفوكال فقط (WAV)</button><button id="exportMixBtn" class="primary" disabled>تصدير التراك كامل (Mixdown WAV)</button></div>
+        <p id="exportStatus" class="export-status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <aside class="effects-column">
+      <section class="panel effects-panel">
+        <div class="section-heading compact"><div><span class="eyebrow">SIGNAL PROCESSING</span><h2>Vocal Effects Chain</h2></div><span class="fx-badge">FX</span></div>
+        <div class="presets"><span class="eyebrow">PRESETS</span><div class="preset-buttons"><button data-preset="raw">Raw Rap</button><button data-preset="crisp">Crisp Studio</button><button data-preset="trap">Trap Echo</button></div></div>
+        <div class="effect-control"><div class="effect-title"><strong>01 · LOW CUT</strong><span>High-Pass Filter</span></div><label><b id="hpValue">80 Hz</b><input id="highpass" type="range" min="60" max="200" value="80"></label></div>
+        <div class="effect-control"><div class="effect-title"><strong>02 · 3-BAND EQ</strong><span>نحت الترددات</span></div>
+          <div class="eq-grid">
+            <label>BASS <b id="bassValue">0 dB</b><input id="bass" type="range" min="-12" max="12" value="0"></label>
+            <label>MID <b id="midValue">0 dB</b><input id="mid" type="range" min="-12" max="12" value="0"></label>
+            <label>TREBLE <b id="trebleValue">0 dB</b><input id="treble" type="range" min="-12" max="12" value="0"></label>
+          </div>
+        </div>
+        <div class="effect-control"><div class="effect-title"><strong>03 · COMPRESSOR</strong><span>Dynamic control</span></div>
+          <label>Threshold <b id="thresholdValue">-18 dB</b><input id="threshold" type="range" min="-50" max="0" value="-18"></label>
+          <label>Ratio <b id="ratioValue">3:1</b><input id="ratio" type="range" min="1" max="12" step=".5" value="3"></label>
+        </div>
+        <div class="effect-control"><div class="effect-title"><strong>04 · REVERB</strong><span>Room / Space</span></div><label>Dry / Wet <b id="reverbValue">12%</b><input id="reverb" type="range" min="0" max="100" value="12"></label></div>
+        <div class="effect-control"><div class="effect-title"><strong>05 · DELAY</strong><span>Echo repeats</span></div><label>Dry / Wet <b id="delayValue">0%</b><input id="delay" type="range" min="0" max="100" value="0"></label></div>
+        <div class="meter-block"><div class="meter-heading"><span class="eyebrow">VOCAL INPUT LEVEL</span><span id="levelDb">-∞ dB</span></div><div class="level-meter"><i id="vocalMeter"></i></div><canvas id="visualizer" height="72"></canvas></div>
+      </section>
+      <section class="panel note-panel"><span class="eyebrow">STUDIO NOTE</span><p>التسجيل والمكساج يتمان محلياً على جهازك. ملفات الصوت لا تُرفع إلى أي خادم.</p></section>
+    </aside>
+  </section>
+  <footer>ABU EL-DAHAB STUDIO <span>·</span> BUILT FOR THE TAKE</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
